@@ -335,25 +335,76 @@
         }
       }
       @media (min-width: 1000px) {
-  main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  #mapa { grid-column: 1; grid-row: 1 / 3; }
-  #total { grid-column: 2; grid-row: 1; padding: 10px 12px; }
-  #tarjetas {
-    grid-column: 2;
-    grid-row: 2;
-    flex-direction: column;
-    overflow-x: hidden;
-    overflow-y: auto;
-    min-height: 0;
-  }
-  #tarjetas li { flex: 0 0 auto; max-width: none; }
-  #tarjetas li.activa { transform: translateX(-4px); }
-  #tarjetas::-webkit-scrollbar { width: 16px; }
-}
+        main {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 300px;
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        #mapa {
+          grid-column: 1;
+          grid-row: 1 / 3;
+        }
+        #total {
+          grid-column: 2;
+          grid-row: 1;
+          padding: 10px 12px;
+        }
+        #tarjetas {
+          grid-column: 2;
+          grid-row: 2;
+          flex-direction: column;
+          overflow-x: hidden;
+          overflow-y: auto;
+          min-height: 0;
+        }
+        #tarjetas li {
+          flex: 0 0 auto;
+          max-width: none;
+        }
+        #tarjetas li.activa {
+          transform: translateX(-4px);
+        }
+        #tarjetas::-webkit-scrollbar {
+          width: 16px;
+        }
+      }
+      button.info {
+        position: relative;
+        width: 26px;
+        height: 26px;
+        min-height: 26px;
+        padding: 0;
+        vertical-align: middle;
+        border: 2px solid var(--rio);
+        font-size: 0.9rem;
+        line-height: 1;
+        transition:
+          transform 0.15s,
+          background-color 0.15s,
+          color 0.15s;
+      }
+      button.info::after {
+        /* zona táctil de 44 px, invisible */
+        content: "";
+        position: absolute;
+        inset: -11px;
+      }
+      @media (hover: hover) {
+        button.info:hover {
+          background: var(--rio);
+          color: #fff;
+          transform: scale(1.15);
+        }
+      }
+      button.info[aria-expanded="true"] {
+        background: var(--rio);
+        color: #fff;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button.info {
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -370,13 +421,17 @@
         >Región
         <select id="region">
           <option value="">Todas</option>
-          <option value="ohiggins">Libertador General Bernardo O'Higgins</option>
+          <option value="ohiggins">
+            Libertador General Bernardo O'Higgins
+          </option>
           <option value="bio_bio">Bío Bío</option>
           <option value="nuble">Ñuble</option>
           <option value="araucania">Araucanía</option>
           <option value="los_rios">Los Ríos</option>
           <option value="los_lagos">Los Lagos</option>
-          <option value="aysen">Aysén del General Carlos Ibáñez del Campo</option>
+          <option value="aysen">
+            Aysén del General Carlos Ibáñez del Campo
+          </option>
           <option value="magallanes">Magallanes</option>
         </select></label
       >
@@ -445,7 +500,8 @@
           rel="noopener"
           >Dirección General de Aguas</a
         >. Datos extraídos en diciembre de 2026. Un derecho concedido no indica
-        uso actual. Correcciones: <a href="mailto:derechofluentes@gmail.com">derechofluentes@gmail.com</a>
+        uso actual. Correcciones:
+        <a href="mailto:derechofluentes@gmail.com">derechofluentes@gmail.com</a>
       </p>
     </form>
     <main>
@@ -462,7 +518,10 @@
     </dialog>
     <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="motor.js"></script>
-    <script data-goatcounter="https://derechofluentes.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+    <script
+      data-goatcounter="https://derechofluentes.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </body>
 </html>

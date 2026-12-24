@@ -30,9 +30,9 @@ Luego abre <http://localhost:8000>. Necesita conexión a internet para cargar el
 - Algunas unidades de caudal parecen erróneas en el origen. Se marcan como dudosas y, para filtrar, se interpretan como l/s.
 - Las ubicaciones son aproximadas. Sin coordenadas válidas, el punto se ubica en la cabecera de la comuna o no aparece en el mapa.
 
-## Correcciones
+## Correcciones y Segerencias
 
-Escribe a CORREO_DE_CONTACTO.
+Escribe a **derechofluentes@gmail.com**
 
 ## Autor
 
