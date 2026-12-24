@@ -194,11 +194,13 @@ function detalle(p) {
 }
 
 function filtrar() {
+    if (!datos) return;
     const v = (id) => $(id).value,
         q = limpio(v("cauce").trim());
     const sel = datos.features
         .filter(
             ({ properties: p }) =>
+                (!v("region") || p.region === v("region")) &&
                 (!v("empresa") || p.titular === v("empresa")) &&
                 (!v("ejercicio") || p.ejercicio === v("ejercicio")) &&
                 (!v("cuenca") || p.cuenca === v("cuenca")) &&
@@ -281,14 +283,27 @@ $("ver").onclick = () => {
 };
 $("cerrar").onclick = () => $("modal").close();
 
-mapa.on("load", async () => {
+const REGIONES = ["ohiggins","bio_bio","nuble","araucania","los_rios", "los_lagos", "aysen", "magallanes"]; // agrega aquí las nuevas regiones
+
+async function cargarDatos() {
+    $("total").textContent = "Cargando registros…";
     try {
-        const r = await fetch("derechos_los_rios.geojson");
-        if (!r.ok) throw new Error(r.status);
-        datos = await r.json();
+        const archivos = await Promise.all(
+            REGIONES.map(async (region) => {
+                const r = await fetch(`regiones/derechos_${region}.geojson`);
+                if (!r.ok) throw new Error(r.status);
+                const json = await r.json();
+                json.features.forEach((f) => (f.properties.region = region));
+                return json;
+            }),
+        );
+        datos = {
+            type: "FeatureCollection",
+            columnas: archivos[0].columnas,
+            features: archivos.flatMap((a) => a.features),
+        };
     } catch (e) {
-        $("total").textContent =
-            "No se pudo cargar el GeoJSON. Usa un servidor y deja el archivo junto a la página.";
+        $("total").textContent = "No se pudieron cargar los datos.";
         return;
     }
     datos.features.forEach((f, i) => (f.properties.id = i));
@@ -296,13 +311,15 @@ mapa.on("load", async () => {
         ["empresa", "titular"],
         ["ejercicio", "ejercicio"],
         ["cuenca", "cuenca"],
-    ])
-        for (const o of [
-            ...new Set(
-                datos.features.map((f) => f.properties[campo]).filter(Boolean),
-            ),
-        ].sort())
+    ]) {
+        $(id).length = 1; // deja solo "Todas/Todos"
+        for (const o of [...new Set(datos.features.map((f) => f.properties[campo]).filter(Boolean))].sort())
             $(id).add(new Option(o, o));
+    }
+    filtrar();
+}
+
+mapa.on("load", () => {
     mapa.addSource("derechos", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -382,5 +399,5 @@ mapa.on("load", async () => {
         mapa.resize();
     };
     $("filtros").onreset = () => setTimeout(filtrar);
-    filtrar();
+    cargarDatos();
 });

@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <title>Ríos de Los Ríos: derechos de agua de empresas</title>
+    <title>Derecho Fluentes: derechos de agua de empresas</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"
@@ -43,6 +43,7 @@
         height: 100dvh;
       }
       header {
+        flex-wrap: wrap;
         background: var(--rio);
         color: #fff;
         padding: 8px 12px;
@@ -337,7 +338,7 @@
   </head>
   <body>
     <header>
-      <h1>Derechos de agua de empresas en Los Ríos</h1>
+      <h1>Derechos de agua de empresas</h1>
       <button id="ver" aria-expanded="false">Filtros</button>
     </header>
     <form id="filtros">
@@ -345,6 +346,20 @@
         >Buscar por empresa, río o comuna
         <input id="cauce" type="search" placeholder="Ej: Cruces"
       /></label>
+      <label
+        >Región
+        <select id="region">
+          <option value="">Todas</option>
+          <option value="ohiggins">Libertador General Bernardo O'Higgins</option>
+          <option value="bio_bio">Bío Bío</option>
+          <option value="nuble">Ñuble</option>
+          <option value="araucania">Araucanía</option>
+          <option value="los_rios">Los Ríos</option>
+          <option value="los_lagos">Los Lagos</option>
+          <option value="aysen">Aysén del General Carlos Ibáñez del Campo</option>
+          <option value="magallanes">Magallanes</option>
+        </select></label
+      >
       <label
         >Empresa
         <select id="empresa">
