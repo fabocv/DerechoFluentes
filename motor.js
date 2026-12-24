@@ -91,7 +91,7 @@ function seleccionar(id, mover) {
     activa = li;
     li.classList.add("activa");
     li.scrollIntoView({ block: "center", inline: "center" });
-    
+
     const g = datos.features[id].geometry;
     if (mover && g)
         mapa.easeTo({
@@ -101,10 +101,31 @@ function seleccionar(id, mover) {
         });
 }
 
+function analogia(q) {
+    if (!q) return "";
+    const n = (x) => x.toLocaleString("es-CL", { maximumFractionDigits: 1 });
+    const botella = q >= 1
+        ? `llenar ${n(q)} botellas de 1 litro cada segundo`
+        : `llenar una botella de 1 litro en ${n(1 / q)} segundos`;
+    const min = 2500000 / q / 60; // piscina olímpica: 2,5 millones de litros
+    const piscina = min < 60 ? `${n(min)} minutos`
+        : min < 1440 ? `${n(min / 60)} horas`
+            : `${n(min / 1440)} días`;
+    return `Equivale a ${botella}. A ese ritmo, una piscina olímpica se llena en ${piscina}.`;
+}
+
 function detalle(p) {
     $("titulo").textContent = p.titular;
     const c = $("cuerpo");
     c.replaceChildren();
+    if (p.caudal_ls) {
+        let texto = analogia(p.caudal_ls);
+        if (p.unidad === "m3/s" && !p.unidad_dudosa) {
+            const n = (x) => Number(x).toLocaleString("es-CL", { maximumFractionDigits: 1 });
+            texto = `${p.caudal_original.replace(/,0+$/, "")} m³/s son ${n(p.caudal_ls)} l/s. ${texto}`;
+        }
+        c.append(el("p", texto, "aviso"));
+    }
     if (aviso(p)) c.append(el("p", aviso(p), "aviso"));
     if (p.unidad_dudosa)
         c.append(
@@ -278,7 +299,7 @@ $("ver").onclick = () => {
 };
 $("cerrar").onclick = () => $("modal").close();
 
-const REGIONES = ["ohiggins","bio_bio","nuble","araucania","los_rios", "los_lagos", "aysen", "magallanes"]; // agrega aquí las nuevas regiones
+const REGIONES = ["ohiggins", "bio_bio", "nuble", "araucania", "los_rios", "los_lagos", "aysen", "magallanes"]; // agrega aquí las nuevas regiones
 
 async function cargarDatos() {
     $("total").textContent = "Cargando registros…";
