@@ -334,6 +334,26 @@
           transition: none;
         }
       }
+      @media (min-width: 1000px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  #mapa { grid-column: 1; grid-row: 1 / 3; }
+  #total { grid-column: 2; grid-row: 1; padding: 10px 12px; }
+  #tarjetas {
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  #tarjetas li { flex: 0 0 auto; max-width: none; }
+  #tarjetas li.activa { transform: translateX(-4px); }
+  #tarjetas::-webkit-scrollbar { width: 16px; }
+}
     </style>
   </head>
   <body>
@@ -442,5 +462,7 @@
     </dialog>
     <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="motor.js"></script>
+    <script data-goatcounter="https://derechofluentes.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>

@@ -90,14 +90,8 @@ function seleccionar(id, mover) {
     activa?.classList.remove("activa");
     activa = li;
     li.classList.add("activa");
-    const t = $("tarjetas");
-    t.scrollTo({
-        left:
-            t.scrollLeft +
-            li.getBoundingClientRect().left -
-            t.getBoundingClientRect().left -
-            (t.clientWidth - li.offsetWidth) / 2,
-    });
+    li.scrollIntoView({ block: "center", inline: "center" });
+    
     const g = datos.features[id].geometry;
     if (mover && g)
         mapa.easeTo({
@@ -261,6 +255,7 @@ function filtrar() {
     );
     activa = null;
     $("tarjetas").scrollLeft = 0;
+    $("tarjetas").scrollTop = 0;
     $("total").textContent = sel.length
         ? sel.length +
         " registros de " +
