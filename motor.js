@@ -313,6 +313,7 @@ function filtrar() {
         .filter(
             ({ properties: p }) =>
                 (!v("region") || p.region === v("region")) &&
+                (!v("comuna") || limpio(p.comuna) === v("comuna")) &&
                 (!v("empresa") || p.titular === v("empresa")) &&
                 (!v("ejercicio") || p.ejercicio === v("ejercicio")) &&
                 (!v("cuenca") || p.cuenca === v("cuenca")) &&
@@ -400,6 +401,20 @@ async function cargarDatos() {
         $(id).length = 1; // deja solo "Todas/Todos"
         for (const o of [...new Set(datos.features.map((f) => f.properties[campo]).filter(Boolean))].sort())
             $(id).add(new Option(o, o));
+    }
+    // Comunas sin repetir por mayúsculas o tildes
+    const comunas = new Map(datos.features.filter((f) => f.properties.comuna)
+        .map((f) => [limpio(f.properties.comuna), f.properties.comuna]));
+    $("comuna").length = 1;
+    for (const [valor, nombre] of [...comunas].sort((a, b) => a[0].localeCompare(b[0])))
+        $("comuna").add(new Option(nombre, valor));
+    // Llegada desde la portada: visor.html#comuna=Nombre
+    if (location.hash.startsWith("#comuna=")) {
+        const pedida = limpio(decodeURIComponent(location.hash.slice(8)));
+        if (comunas.has(pedida)) {
+            $("comuna").value = pedida;
+            $("minimo").value = "0"; // mostrar las mismas empresas que la portada
+        }
     }
     filtrar();
     abrirEnlace();
@@ -520,3 +535,8 @@ function resumen() {
     $("resumen").showModal();
 }
 $("ver-resumen").onclick = resumen;
+// Volver a la portada, con la comuna que esté filtrada
+$("volver").onclick = () => {
+    const c = $("comuna").selectedOptions[0];
+    location.href = c?.value ? "index.html#comuna=" + encodeURIComponent(c.text) : "index.html";
+};
