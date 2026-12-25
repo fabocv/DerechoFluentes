@@ -235,6 +235,12 @@ async function compartir(p, boton) {
     }
 }
 
+// Un enlace mal escrito no debe romper la página
+function comunaDelEnlace() {
+    try { return limpio(decodeURIComponent(location.hash.slice(8)).slice(0, 60)); }
+    catch { return ""; }
+}
+
 function abrirEnlace() {
     if (!datos || !location.hash.startsWith("#r=")) return;
     const f = datos.features.find((f) => clave(f) === location.hash.slice(3));
@@ -305,23 +311,34 @@ function mostrarMas(hasta = mostradas + PASO) {
     }
 }
 
+// La lista "Empresa" solo ofrece las que cumplen los demás filtros
+function actualizarEmpresas(registros) {
+    const select = $("empresa"), elegida = select.value;
+    const nombres = [...new Set(registros.map((f) => f.properties.titular))].sort((a, b) => a.localeCompare(b));
+    select.length = 1;
+    for (const n of nombres) select.add(new Option(n, n));
+    select.value = nombres.includes(elegida) ? elegida : "";
+}
+
 function filtrar() {
     if (!datos) return;
     const v = (id) => $(id).value,
         q = limpio(v("cauce").trim());
-    const sel = datos.features
+    const base = datos.features
         .filter(
             ({ properties: p }) =>
                 (!v("region") || p.region === v("region")) &&
                 (!v("comuna") || limpio(p.comuna) === v("comuna")) &&
-                (!v("empresa") || p.titular === v("empresa")) &&
                 (!v("ejercicio") || p.ejercicio === v("ejercicio")) &&
                 (!v("cuenca") || p.cuenca === v("cuenca")) &&
                 (!v("tipo") || p.tipo === v("tipo")) &&
                 p.empresa_max_ls >= Number(v("minimo")) &&
                 (!q ||
                     limpio([p.titular, p.cauce, p.comuna].join(" ")).includes(q)),
-        )
+        );
+    actualizarEmpresas(base);
+    const sel = base
+        .filter(({ properties: p }) => !v("empresa") || p.titular === v("empresa"))
         .sort(
             ({ properties: a }, { properties: b }) =>
                 b.empresa_max_ls - a.empresa_max_ls ||
@@ -410,7 +427,7 @@ async function cargarDatos() {
         $("comuna").add(new Option(nombre, valor));
     // Llegada desde la portada: visor.html#comuna=Nombre
     if (location.hash.startsWith("#comuna=")) {
-        const pedida = limpio(decodeURIComponent(location.hash.slice(8)));
+        const pedida = comunaDelEnlace();
         if (comunas.has(pedida)) {
             $("comuna").value = pedida;
             $("minimo").value = "0"; // mostrar las mismas empresas que la portada
@@ -501,9 +518,11 @@ mapa.on("load", () => {
         mapa.resize();
     };
     $("filtros").onreset = () => setTimeout(filtrar);
+    $("filtros").onchange = filtrar;
+    let espera;
+    $("cauce").oninput = () => { clearTimeout(espera); espera = setTimeout(filtrar, 300); };
     cargarDatos();
 });
-
 
 
 // Volver a la portada, con la comuna que esté filtrada

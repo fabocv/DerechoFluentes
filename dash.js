@@ -10,6 +10,12 @@ const comunas = new Map();
 // Distancia en km, este y norte desde el centro (aproximación suficiente para 25 km)
 const delta = ([lon, lat], [lon0, lat0]) => [(lon - lon0) * 111.32 * Math.cos(lat0 * Math.PI / 180), (lat - lat0) * 110.57];
 
+// Un enlace mal escrito no debe romper la página
+function comunaDelEnlace() {
+    try { return limpio(decodeURIComponent(location.hash.slice(8)).slice(0, 60)); }
+    catch { return ""; }
+}
+
 async function cargar() {
     const datos = await Promise.all(REGIONES.map(async (r) => {
         const res = await fetch(`regiones/derechos_${r}.geojson`);
@@ -31,7 +37,7 @@ async function cargar() {
     $("estado").textContent = "";
     if (location.hash.startsWith("#comuna=")) {
         // Regreso desde el visor: se muestra de nuevo el resumen de esa comuna
-        const c = comunas.get(limpio(decodeURIComponent(location.hash.slice(8))));
+        const c = comunas.get(comunaDelEnlace());
         if (c) return elegir(c), consultar(c);
     }
     if (campo.value || document.activeElement === campo) campo.oninput();
@@ -92,8 +98,9 @@ const listoOrgs = fetch("organizaciones.json").then((r) => r.ok ? r.json() : Pro
 async function mostrarOrgs(c) {
     await listoOrgs;
     const item = (o) => {
-        const li = nodo("li"), a = nodo("a", "Ver fuente");
-        a.href = o.fuente; a.target = "_blank"; a.rel = "noopener";
+        const li = nodo("li"), seguro = /^https:\/\//i.test(o.fuente);
+        const a = nodo(seguro ? "a" : "span", seguro ? "Ver fuente" : "Sin enlace");
+        if (seguro) a.href = o.fuente, a.target = "_blank", a.rel = "noopener noreferrer";
         li.append(nodo("b", o.nombre), nodo("span", o.que), nodo("br"),
             nodo("small", `${o.comunas.join(", ") || "Todo Chile"}. ${o.anio ? `Referencia de ${o.anio}. ` : "Referencia sin fecha. "}`), a);
         return li;

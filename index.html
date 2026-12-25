@@ -55,7 +55,7 @@ footer{max-width:40rem;margin:auto;padding:2rem 1.2rem;text-align:center}
   <h2>¿Dónde quieres mirar?</h2>
   <p>Buscaremos a 25 km del centro de la comuna.</p>
   <form id="f" autocomplete="off">
-  <div class="combo"><input id="comuna" placeholder="Escribe tu comuna" aria-label="Comuna" role="combobox" aria-expanded="false" aria-controls="opciones" aria-autocomplete="list">
+  <div class="combo"><input id="comuna" maxlength="60" placeholder="Escribe tu comuna" aria-label="Comuna" role="combobox" aria-expanded="false" aria-controls="opciones" aria-autocomplete="list">
   <ul id="opciones" role="listbox" hidden></ul></div>
   <button id="buscar" disabled>Consultar</button></form>
   <p id="estado" role="status">Cargando datos de la DGA…</p>
@@ -112,7 +112,7 @@ footer{max-width:40rem;margin:auto;padding:2rem 1.2rem;text-align:center}
   <p>Correcciones: <a href="mailto:derechofluentes@gmail.com">derechofluentes@gmail.com</a></p>
   <p><small>Proyecto independiente, sin relación con la DGA. Muestra caudal otorgado, no usado. Datos: DGA, diciembre de 2026.<br>Hecho por Fabián Catalán (Fabo) · <a href="https://github.com/fabocv" target="_blank" rel="noopener">GitHub</a></small></p>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-<script src="dash.js?v=9"></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" integrity="sha384-J8C0MvgX4WP58J4N2W99vCKd2J6z99ynOJ5bEfE6jeP7kVTW1drYtv/jzrxM5jbm" crossorigin="anonymous"></script>
+<script src="dash.js?v=10"></script>
 </body>
 </html>

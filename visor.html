@@ -9,7 +9,7 @@
     <title>Derecho Fluentes: derechos de agua de empresas</title>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous"
     />
     <link
       rel="stylesheet"
@@ -435,7 +435,7 @@
     <form id="filtros">
       <label
         >Buscar por empresa, río o comuna
-        <input id="cauce" type="search" placeholder="Ej: Cruces"
+        <input id="cauce" maxlength="80" type="search" placeholder="Ej: Cruces"
       /></label>
       <label
         >Región
@@ -650,9 +650,8 @@
         </section>
       </div>
     </dialog>
-    
-    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-    <script src="motor.js?v=3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+    <script src="motor.js?v=5"></script>
     <script
       data-goatcounter="https://derechofluentes.goatcounter.com/count"
       async
