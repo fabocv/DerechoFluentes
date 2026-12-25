@@ -85,6 +85,8 @@ const mapa = new maplibregl.Map({
 });
 
 function seleccionar(id, mover) {
+    const i = lista.findIndex((f) => f.properties.id === id);
+    if (i >= mostradas) mostrarMas(Math.ceil((i + 1) / PASO) * PASO);
     const li = $("r" + id);
     if (!li) return;
     activa?.classList.remove("activa");
@@ -208,6 +210,53 @@ function detalle(p) {
     $("modal").scrollTop = 0;
 }
 
+const PASO = 50;
+let lista = [], mostradas = 0;
+
+function crearTarjeta({ properties: p }) {
+    const li = el("li", null, p.tipo === "Consuntivo" ? "consumo" : ""),
+        b = el("button", "Ver todos los datos");
+    li.id = "r" + p.id;
+    li.tabIndex = 0;
+    li.append(
+        el("strong", (p.caudal_original || "Sin dato") + " " + p.unidad + (p.unidad_dudosa ? " *" : ""), "q"),
+        el("span", p.titular, "n"),
+        el("span", (p.cauce || "Cauce sin nombre") + ". " + p.tipo + ". " + p.ejercicio, "s"),
+    );
+    if (aviso(p)) li.append(el("span", aviso(p), "s aviso"));
+    li.append(b);
+    li.onclick = () => seleccionar(p.id, true);
+    li.onkeydown = (e) => {
+        if (e.key === "Enter" && e.target === li) seleccionar(p.id, true);
+    };
+    b.onclick = (e) => {
+        e.stopPropagation();
+        seleccionar(p.id);
+        detalle(p);
+    };
+    return li;
+}
+
+function mostrarMas(hasta = mostradas + PASO) {
+    const t = $("tarjetas");
+    t.querySelector(".mas")?.remove();
+    const nuevas = lista.slice(mostradas, hasta).map(crearTarjeta);
+    t.append(...nuevas);
+    mostradas += nuevas.length;
+    const quedan = lista.length - mostradas;
+    if (quedan) {
+        const li = el("li", null, "mas"),
+            b = el("button", `Ver más (quedan ${quedan.toLocaleString("es-CL")})`);
+        b.onclick = () => {
+            const primera = mostradas;
+            mostrarMas();
+            $("r" + lista[primera].properties.id).focus({ preventScroll: true });
+        };
+        li.append(b);
+        t.append(li);
+    }
+}
+
 function filtrar() {
     if (!datos) return;
     const v = (id) => $(id).value,
@@ -234,46 +283,10 @@ function filtrar() {
     mapa
         .getSource("derechos")
         .setData({ type: "FeatureCollection", features: enMapa });
-    $("tarjetas").replaceChildren(
-        ...sel.map(({ properties: p }) => {
-            const li = el("li", null, p.tipo === "Consuntivo" ? "consumo" : ""),
-                b = el("button", "Ver todos los datos");
-            li.id = "r" + p.id;
-            li.tabIndex = 0;
-            li.append(
-                el(
-                    "strong",
-                    (p.caudal_original || "Sin dato") +
-                    " " +
-                    p.unidad +
-                    (p.unidad_dudosa ? " *" : ""),
-                    "q",
-                ),
-                el("span", p.titular, "n"),
-                el(
-                    "span",
-                    (p.cauce || "Cauce sin nombre") +
-                    ". " +
-                    p.tipo +
-                    ". " +
-                    p.ejercicio,
-                    "s",
-                ),
-            );
-            if (aviso(p)) li.append(el("span", aviso(p), "s aviso"));
-            li.append(b);
-            li.onclick = () => seleccionar(p.id, true);
-            li.onkeydown = (e) => {
-                if (e.key === "Enter" && e.target === li) seleccionar(p.id, true);
-            };
-            b.onclick = (e) => {
-                e.stopPropagation();
-                seleccionar(p.id);
-                detalle(p);
-            };
-            return li;
-        }),
-    );
+    lista = sel;
+    mostradas = 0;
+    $("tarjetas").replaceChildren();
+    mostrarMas();
     activa = null;
     $("tarjetas").scrollLeft = 0;
     $("tarjetas").scrollTop = 0;
