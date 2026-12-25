@@ -1,0 +1,172 @@
+[
+ {
+  "nombre": "MODATIMA Los Ríos",
+  "que": "Defensa del agua, la tierra y el medioambiente.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Valdivia"
+  ],
+  "anio": 2026,
+  "fuente": "https://diarioelranco.cl/2026/11/02/masiva-marcha-ambiental-en-valdivia-reune-a-organizaciones-en-defensa-del-patrimonio-natural/"
+ },
+ {
+  "nombre": "Bloque Socioambiental de Valdivia",
+  "que": "Articulación que reúne, entre otros, a Colectivo VientoSur, Fundación Corallina, Metabosque y Croar de los Ríos.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Valdivia"
+  ],
+  "anio": 2026,
+  "fuente": "https://diarioelranco.cl/2026/11/02/masiva-marcha-ambiental-en-valdivia-reune-a-organizaciones-en-defensa-del-patrimonio-natural/"
+ },
+ {
+  "nombre": "Movimiento Río San Pedro Sin Salmoneras",
+  "que": "Se opone a una piscicultura en el río San Pedro.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Los Lagos",
+   "Valdivia"
+  ],
+  "anio": 2026,
+  "fuente": "https://www.noticiaslosrios.cl/2026/11/02/del-alerce-costero-a-bahia-coique-marcha-en-valdivia-reunio-demandas-ambientales-de-los-rios/"
+ },
+ {
+  "nombre": "Coordinadora de Defensa del Río San Pedro",
+  "que": "Defensa y protección oficial del río San Pedro.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Los Lagos",
+   "Panguipulli"
+  ],
+  "anio": 2024,
+  "fuente": "https://fundacionplantae.cl/2024/01/la-cruzada-de-las-comunidades-de-los-lagos-y-panguipulli-por-proteger-el-rio-san-pedro/"
+ },
+ {
+  "nombre": "MODATIMA (origen en Petorca)",
+  "que": "Defensa del acceso al agua de campesinos y habitantes.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Petorca",
+   "La Ligua",
+   "Cabildo"
+  ],
+  "anio": null,
+  "fuente": "https://modatima.cl/quienes-somos/"
+ },
+ {
+  "nombre": "Movimiento Social en Defensa del Río Ñuble",
+  "que": "Defensa del territorio frente a proyectos hidroeléctricos.",
+  "tipo": "ambiental",
+  "comunas": [
+   "San Fabián"
+  ],
+  "anio": 2025,
+  "fuente": "https://regionalista.cl/2025/03/advierten-grave-retroceso-organizaciones-exigen-frenar-proyecto-del-gobierno-que-busca-flexibilizar-permisos-ambientales/"
+ },
+ {
+  "nombre": "Ríos to Rivers Chile",
+  "que": "Intercambios entre defensores de ríos; trabajo ligado al Biobío.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Alto Biobío"
+  ],
+  "anio": 2022,
+  "fuente": "https://defensorasdelterritorio.com/fernanda-castro-purran-la-defensora-mapuche-pewenche-por-los-rios-libres/"
+ },
+ {
+  "nombre": "Coordinadora Ciudadana Ríos del Maipo",
+  "que": "Defensa de los ríos de la cuenca del Maipo.",
+  "tipo": "ambiental",
+  "comunas": [
+   "San José de Maipo"
+  ],
+  "anio": null,
+  "fuente": "https://www.terram.cl/organizaciones_de_todo_chile_expresan_apoyo_a_defensores_del_agua_en_petorca/"
+ },
+ {
+  "nombre": "Consejo de Defensa del Valle del Huasco",
+  "que": "Defensa del valle del Huasco.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Vallenar",
+   "Alto del Carmen",
+   "Huasco"
+  ],
+  "anio": null,
+  "fuente": "https://www.terram.cl/organizaciones_de_todo_chile_expresan_apoyo_a_defensores_del_agua_en_petorca/"
+ },
+ {
+  "nombre": "Comité de Defensa del Río Rapel",
+  "que": "Defensa del río Rapel.",
+  "tipo": "ambiental",
+  "comunas": [
+   "Monte Patria"
+  ],
+  "anio": null,
+  "fuente": "https://www.terram.cl/organizaciones_de_todo_chile_expresan_apoyo_a_defensores_del_agua_en_petorca/"
+ },
+ {
+  "nombre": "Ríos Protegidos",
+  "que": "Coalición que busca protección legal para los ríos.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2026,
+  "fuente": "https://www.internationalrivers.org/news/the-biobio-river-a-lifeline-under-threat-and-the-fight-to-protect-it/"
+ },
+ {
+  "nombre": "MODATIMA",
+  "que": "Movimiento por el agua con presencia en varias regiones.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://es.wikipedia.org/wiki/MODATIMA"
+ },
+ {
+  "nombre": "ONG FIMA",
+  "que": "Organización ambiental.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://chilesustentable.net/2025/03/declaracion-publica-organizaciones-de-la-sociedad-civil-rechazan-la-motosierra-ambiental-de-los-ministros-marcel-y-grau/"
+ },
+ {
+  "nombre": "Fundación Terram",
+  "que": "Organización ambiental.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://chilesustentable.net/2025/03/declaracion-publica-organizaciones-de-la-sociedad-civil-rechazan-la-motosierra-ambiental-de-los-ministros-marcel-y-grau/"
+ },
+ {
+  "nombre": "Chile Sustentable",
+  "que": "Organización ambiental.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://chilesustentable.net/2025/03/declaracion-publica-organizaciones-de-la-sociedad-civil-rechazan-la-motosierra-ambiental-de-los-ministros-marcel-y-grau/"
+ },
+ {
+  "nombre": "Greenpeace Chile",
+  "que": "Organización ambiental.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://chilesustentable.net/2025/03/declaracion-publica-organizaciones-de-la-sociedad-civil-rechazan-la-motosierra-ambiental-de-los-ministros-marcel-y-grau/"
+ },
+ {
+  "nombre": "ONG Ecosistemas",
+  "que": "Organización ambiental.",
+  "tipo": "ambiental",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://regionalista.cl/2025/03/advierten-grave-retroceso-organizaciones-exigen-frenar-proyecto-del-gobierno-que-busca-flexibilizar-permisos-ambientales/"
+ },
+ {
+  "nombre": "Fundación Abogados por los Animales",
+  "que": "Organización animalista que se suma a causas ambientales.",
+  "tipo": "animalista",
+  "comunas": [],
+  "anio": 2025,
+  "fuente": "https://chilesustentable.net/2025/03/declaracion-publica-organizaciones-de-la-sociedad-civil-rechazan-la-motosierra-ambiental-de-los-ministros-marcel-y-grau/"
+ }
+]

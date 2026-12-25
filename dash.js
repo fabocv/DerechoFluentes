@@ -85,7 +85,32 @@ function sinUbicacion(registros) {
 
 const enlaceVisor = (c) => c ? `visor.html#comuna=${encodeURIComponent(c.nombre)}` : "visor.html";
 
+let organizaciones = [];
+const listoOrgs = fetch("organizaciones.json").then((r) => r.ok ? r.json() : Promise.reject())
+    .then((d) => organizaciones = d).catch(() => organizaciones = null);
+
+async function mostrarOrgs(c) {
+    await listoOrgs;
+    const item = (o) => {
+        const li = nodo("li"), a = nodo("a", "Ver fuente");
+        a.href = o.fuente; a.target = "_blank"; a.rel = "noopener";
+        li.append(nodo("b", o.nombre), nodo("span", o.que), nodo("br"),
+            nodo("small", `${o.comunas.join(", ") || "Todo Chile"}. ${o.anio ? `Referencia de ${o.anio}. ` : "Referencia sin fecha. "}`), a);
+        return li;
+    };
+    const cerca = (o) => o.comunas.some((n) => {
+        if (limpio(n) === limpio(c.nombre)) return true;
+        const otra = comunas.get(limpio(n));
+        return otra && Math.hypot(...delta(otra.centro, c.centro)) <= RADIO;
+    });
+    const poner = (id, lista, vacio) => $(id).replaceChildren(...(lista.length ? lista.map(item) : [nodo("li", vacio)]));
+    const error = "No se pudo cargar la lista de organizaciones.";
+    poner("org-cerca", (organizaciones || []).filter(cerca), organizaciones ? "Aún no tenemos organizaciones registradas cerca de tu comuna." : error);
+    poner("org-pais", (organizaciones || []).filter((o) => !o.comunas.length), organizaciones ? "Sin registros." : error);
+}
+
 function consultar(c) {
+    mostrarOrgs(c);
     const filas = [];
     const sueltos = [];
     for (const { properties: p, geometry: g } of puntos) {
