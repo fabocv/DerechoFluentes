@@ -405,11 +405,14 @@
           transition: none;
         }
       }
+      #tarjetas .botones { margin-top: auto; display: flex; gap: 6px; }
+      #tarjetas .botones button { flex: 1; padding: 6px; }
     </style>
   </head>
   <body>
     <header>
       <h1>Derechos de agua de empresas</h1>
+
       <button id="ver" aria-expanded="false">Filtros</button>
       <button
         type="button"
@@ -417,6 +420,7 @@
       >
         Sobre estos datos
       </button>
+      <button type="button" id="ver-resumen">Resumen por cuenca</button>
     </header>
     <form id="filtros">
       <label
@@ -427,10 +431,12 @@
         >Región
         <select id="region">
           <option value="">Todas</option>
+          <option value="valparaiso">Valparaíso</option>
+          <option value="metropolitana">Metropolitana</option>
           <option value="ohiggins">
             Libertador General Bernardo O'Higgins
           </option>
-          <option value="bio_bio">Bío Bío</option>
+          <option value="biobio">Bío Bío</option>
           <option value="nuble">Ñuble</option>
           <option value="araucania">Araucanía</option>
           <option value="los_rios">Los Ríos</option>
@@ -624,6 +630,13 @@
           </p>
         </section>
       </div>
+    </dialog>
+    <dialog id="resumen" aria-labelledby="resumen-titulo">
+      <form method="dialog" class="cab">
+        <h1 id="resumen-titulo">Resumen por cuenca</h1>
+        <button>Cerrar</button>
+      </form>
+      <div class="cuerpo" id="resumen-cuerpo"></div>
     </dialog>
     <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="motor.js"></script>

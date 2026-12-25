@@ -210,12 +210,49 @@ function detalle(p) {
     $("modal").scrollTop = 0;
 }
 
+// Código estable del registro: no depende del orden de carga
+function clave({ properties: p }) {
+    const texto = [p.region, p.x[1], p.x[19], p.x[32], p.x[33], p.x[41], p.x[42]].join("|");
+    let h = 2166136261;
+    for (const c of texto) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return (h >>> 0).toString(36);
+}
+
+async function compartir(p, boton) {
+    const url = location.origin + location.pathname + "#r=" + clave(datos.features[p.id]);
+    try {
+        if (navigator.share) return await navigator.share({ title: "Cuenca Abierta: " + p.titular, url });
+        await navigator.clipboard.writeText(url);
+        boton.textContent = "Enlace copiado";
+        setTimeout(() => (boton.textContent = "Compartir"), 2500);
+    } catch (e) {
+        if (e.name !== "AbortError") window.prompt("Copia este enlace:", url);
+    }
+}
+
+function abrirEnlace() {
+    if (!datos || !location.hash.startsWith("#r=")) return;
+    const f = datos.features.find((f) => clave(f) === location.hash.slice(3));
+    if (!f) {
+        $("total").textContent = "No se encontró el registro de este enlace. Puede que los datos hayan cambiado.";
+        return;
+    }
+    $("filtros").reset();
+    setTimeout(() => {
+        seleccionar(f.properties.id, true);
+        detalle(f.properties);
+    });
+}
+
+window.addEventListener("hashchange", abrirEnlace);
+
+
 const PASO = 50;
 let lista = [], mostradas = 0;
 
 function crearTarjeta({ properties: p }) {
     const li = el("li", null, p.tipo === "Consuntivo" ? "consumo" : ""),
-        b = el("button", "Ver todos los datos");
+        b = el("button", "Inspeccionar");
     li.id = "r" + p.id;
     li.tabIndex = 0;
     li.append(
@@ -224,7 +261,13 @@ function crearTarjeta({ properties: p }) {
         el("span", (p.cauce || "Cauce sin nombre") + ". " + p.tipo + ". " + p.ejercicio, "s"),
     );
     if (aviso(p)) li.append(el("span", aviso(p), "s aviso"));
-    li.append(b);
+    const c = el("button", "Compartir"), botones = el("div", null, "botones");
+    c.onclick = (e) => {
+        e.stopPropagation();
+        compartir(p, c);
+    };
+    botones.append(b, c);
+    li.append(botones);
     li.onclick = () => seleccionar(p.id, true);
     li.onkeydown = (e) => {
         if (e.key === "Enter" && e.target === li) seleccionar(p.id, true);
@@ -312,7 +355,8 @@ $("ver").onclick = () => {
 };
 $("cerrar").onclick = () => $("modal").close();
 
-const REGIONES = ["ohiggins", "bio_bio", "nuble", "araucania", "los_rios", "los_lagos", "aysen", "magallanes"]; // agrega aquí las nuevas regiones
+const REGIONES = ["valparaiso","metropolitana","ohiggins", "biobio", "nuble", "araucania",
+    "los_rios", "los_lagos", "aysen", "magallanes"];
 
 async function cargarDatos() {
     $("total").textContent = "Cargando registros…";
@@ -336,6 +380,12 @@ async function cargarDatos() {
         return;
     }
     datos.features.forEach((f, i) => (f.properties.id = i));
+    const nombres = new Map();
+    for (const { properties: p } of datos.features) {
+        const clave = limpio(p.cuenca).replace(/^(cuenca )?(del? )?(rio )?/, "").replace(/\s+/g, "");
+        if (!nombres.has(clave)) nombres.set(clave, p.cuenca);
+        p.cuenca = nombres.get(clave);
+    }
     for (const [id, campo] of [
         ["empresa", "titular"],
         ["ejercicio", "ejercicio"],
@@ -346,6 +396,7 @@ async function cargarDatos() {
             $(id).add(new Option(o, o));
     }
     filtrar();
+    abrirEnlace();
 }
 
 mapa.on("load", () => {
@@ -409,7 +460,7 @@ mapa.on("load", () => {
     let turno = 0;
     mapa.on("click", "puntos", (e) => {
         const ids = [...new Set(e.features.map((f) => f.properties.id))];
-        seleccionar(ids[turno++ % ids.length]); // tocar otra vez recorre los puntos superpuestos
+        seleccionar(ids[turno++ % ids.length]);
     });
     mapa.on("click", "grupos", async (e) => {
         const f = e.features[0];
@@ -423,6 +474,7 @@ mapa.on("load", () => {
     $("filtros").onsubmit = (e) => {
         e.preventDefault();
         filtrar();
+        abrirEnlace();
         $("filtros").classList.remove("abierto");
         $("ver").setAttribute("aria-expanded", "false");
         mapa.resize();
@@ -430,3 +482,35 @@ mapa.on("load", () => {
     $("filtros").onreset = () => setTimeout(filtrar);
     cargarDatos();
 });
+
+
+function resumen() {
+    if (!datos) return;
+    const grupos = Map.groupBy(lista, (f) => f.properties.cuenca || "Sin cuenca indicada");
+    const cuerpo = $("resumen-cuerpo");
+    cuerpo.replaceChildren(el("p", "Según los filtros activos. Solo incluye las empresas que muestra esta web.", "s"));
+    for (const [cuenca, registros] of [...grupos].sort((a, b) => b[1].length - a[1].length)) {
+        const porEmpresa = Map.groupBy(registros, (f) => f.properties.titular);
+        const consuntivos = registros.filter((f) => f.properties.tipo === "Consuntivo").length;
+        const principales = [...porEmpresa].sort((a, b) => b[1].length - a[1].length).slice(0, 3);
+        const s = el("section");
+        s.append(
+            el("h2", cuenca),
+            el("p", `Empresas: ${porEmpresa.size}. Registros: ${registros.length} (consuntivos: ${consuntivos}; no consuntivos u otros: ${registros.length - consuntivos}).`),
+            el("p", "Con más registros: " + principales.map(([n, r]) => `${n} (${r.length})`).join(", ") + ".", "s"),
+        );
+        if (cuenca !== "Sin cuenca indicada") {
+            const b = el("button", "Ver en el mapa");
+            b.onclick = () => {
+                $("cuenca").value = cuenca;
+                $("resumen").close();
+                filtrar();
+                abrirEnlace();
+            };
+            s.append(b);
+        }
+        cuerpo.append(s);
+    }
+    $("resumen").showModal();
+}
+$("ver-resumen").onclick = resumen;
