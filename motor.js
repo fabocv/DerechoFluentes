@@ -505,36 +505,7 @@ mapa.on("load", () => {
 });
 
 
-function resumen() {
-    if (!datos) return;
-    const grupos = Map.groupBy(lista, (f) => f.properties.cuenca || "Sin cuenca indicada");
-    const cuerpo = $("resumen-cuerpo");
-    cuerpo.replaceChildren(el("p", "Según los filtros activos. Solo incluye las empresas que muestra esta web.", "s"));
-    for (const [cuenca, registros] of [...grupos].sort((a, b) => b[1].length - a[1].length)) {
-        const porEmpresa = Map.groupBy(registros, (f) => f.properties.titular);
-        const consuntivos = registros.filter((f) => f.properties.tipo === "Consuntivo").length;
-        const principales = [...porEmpresa].sort((a, b) => b[1].length - a[1].length).slice(0, 3);
-        const s = el("section");
-        s.append(
-            el("h2", cuenca),
-            el("p", `Empresas: ${porEmpresa.size}. Registros: ${registros.length} (consuntivos: ${consuntivos}; no consuntivos u otros: ${registros.length - consuntivos}).`),
-            el("p", "Con más registros: " + principales.map(([n, r]) => `${n} (${r.length})`).join(", ") + ".", "s"),
-        );
-        if (cuenca !== "Sin cuenca indicada") {
-            const b = el("button", "Ver en el mapa");
-            b.onclick = () => {
-                $("cuenca").value = cuenca;
-                $("resumen").close();
-                filtrar();
-                abrirEnlace();
-            };
-            s.append(b);
-        }
-        cuerpo.append(s);
-    }
-    $("resumen").showModal();
-}
-$("ver-resumen").onclick = resumen;
+
 // Volver a la portada, con la comuna que esté filtrada
 $("volver").onclick = () => {
     const c = $("comuna").selectedOptions[0];

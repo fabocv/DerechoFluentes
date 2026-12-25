@@ -407,6 +407,15 @@
       }
       #tarjetas .botones { margin-top: auto; display: flex; gap: 6px; }
       #tarjetas .botones button { flex: 1; padding: 6px; }
+      footer {
+        grid-column: 1 / -1;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+      footer a {
+        color: inherit;
+      }
     </style>
   </head>
   <body>
@@ -422,7 +431,6 @@
       >
         Sobre estos datos
       </button>
-      <button type="button" id="ver-resumen">Resumen por cuenca</button>
     </header>
     <form id="filtros">
       <label
@@ -558,6 +566,7 @@
       <p id="total" aria-live="polite">Cargando registros…</p>
       <ul id="tarjetas" aria-label="Registros filtrados"></ul>
     </main>
+    <footer>Hecho por Fabián Catalán (Fabo) · <a href="https://github.com/fabocv" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:derechofluentes@gmail.com">derechofluentes@gmail.com</a> · <a href="mailto:derechofluentes@gmail.com?subject=Sumar%20una%20organizaci%C3%B3n">Suma tu organización</a></footer>
     <dialog id="modal">
       <div class="cab">
         <h1 id="titulo"></h1>
@@ -641,13 +650,7 @@
         </section>
       </div>
     </dialog>
-    <dialog id="resumen" aria-labelledby="resumen-titulo">
-      <form method="dialog" class="cab">
-        <h1 id="resumen-titulo">Resumen por cuenca</h1>
-        <button>Cerrar</button>
-      </form>
-      <div class="cuerpo" id="resumen-cuerpo"></div>
-    </dialog>
+    
     <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="motor.js?v=3"></script>
     <script
