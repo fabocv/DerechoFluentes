@@ -120,6 +120,11 @@ function detalle(p) {
     $("titulo").textContent = p.titular;
     const c = $("cuerpo");
     c.replaceChildren();
+    const enviar = el("button", "Compartir", "primario");
+    enviar.type = "button";
+    enviar.onclick = () => compartir(p, enviar);
+    c.append(enviar);
+
     if (p.caudal_ls) {
         let texto = analogia(p.caudal_ls);
         if (p.unidad === "m3/s" && !p.unidad_dudosa) {
