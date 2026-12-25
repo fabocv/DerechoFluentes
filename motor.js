@@ -355,7 +355,8 @@ $("ver").onclick = () => {
 };
 $("cerrar").onclick = () => $("modal").close();
 
-const REGIONES = ["valparaiso","metropolitana","ohiggins", "biobio", "nuble", "araucania",
+const REGIONES = ["arica","tarapaca", "antofagasta","atacama","coquimbo","valparaiso",
+    "metropolitana","ohiggins", "maule", "biobio", "nuble", "araucania",
     "los_rios", "los_lagos", "aysen", "magallanes"];
 
 async function cargarDatos() {
