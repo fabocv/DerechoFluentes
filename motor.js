@@ -311,6 +311,18 @@ function mostrarMas(hasta = mostradas + PASO) {
     }
 }
 
+// La lista "Comuna" sigue a la región elegida, sin repetir por mayúsculas o tildes
+function actualizarComunas() {
+    const select = $("comuna"), elegida = select.value, region = $("region").value;
+    const comunas = new Map(datos.features
+        .filter(({ properties: p }) => p.comuna && (!region || p.region === region))
+        .map(({ properties: p }) => [limpio(p.comuna), p.comuna]));
+    select.length = 1;
+    for (const [valor, nombre] of [...comunas].sort((a, b) => a[0].localeCompare(b[0])))
+        select.add(new Option(nombre, valor));
+    select.value = comunas.has(elegida) ? elegida : "";
+}
+
 // La lista "Empresa" solo ofrece las que cumplen los demás filtros
 function actualizarEmpresas(registros) {
     const select = $("empresa"), elegida = select.value;
@@ -322,6 +334,7 @@ function actualizarEmpresas(registros) {
 
 function filtrar() {
     if (!datos) return;
+    actualizarComunas();
     const v = (id) => $(id).value,
         q = limpio(v("cauce").trim());
     const base = datos.features
@@ -419,16 +432,11 @@ async function cargarDatos() {
         for (const o of [...new Set(datos.features.map((f) => f.properties[campo]).filter(Boolean))].sort())
             $(id).add(new Option(o, o));
     }
-    // Comunas sin repetir por mayúsculas o tildes
-    const comunas = new Map(datos.features.filter((f) => f.properties.comuna)
-        .map((f) => [limpio(f.properties.comuna), f.properties.comuna]));
-    $("comuna").length = 1;
-    for (const [valor, nombre] of [...comunas].sort((a, b) => a[0].localeCompare(b[0])))
-        $("comuna").add(new Option(nombre, valor));
+    actualizarComunas();
     // Llegada desde la portada: visor.html#comuna=Nombre
     if (location.hash.startsWith("#comuna=")) {
         const pedida = comunaDelEnlace();
-        if (comunas.has(pedida)) {
+        if ([...$("comuna").options].some((o) => o.value && o.value === pedida)) {
             $("comuna").value = pedida;
             $("minimo").value = "0"; // mostrar las mismas empresas que la portada
         }
